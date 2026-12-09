@@ -384,7 +384,7 @@ void deleteCourse()
     printf("\nCOURSE DELETED SUCCESSFULLY\n");
 }
 
-int main()
+void courseMenu(void)
 {
     int choice;
 
@@ -403,7 +403,7 @@ int main()
         printf("\n5. Delete Course");
         printf("\n6. Add/Update Subject");
         printf("\n7. View Course and Subject Details");
-        printf("\n8. Exit");
+        printf("\n8. Back");
 
         printf("\n\nEnter Your Choice: ");
         choice = readInt();
@@ -439,13 +439,11 @@ int main()
                 break;
 
             case 8:
-                break;
+                return;
 
             default:
                 printf("\nINVALID CHOICE\n");
         }
 
-    } while (choice != 8);
-
-    return 0;
+    } while (1);
 }
