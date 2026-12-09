@@ -401,7 +401,7 @@ int main()
         printf("\n3. Search Course");
         printf("\n4. Update Course");
         printf("\n5. Delete Course");
-        printf("\n6. Add/Update Subject and Lab");
+        printf("\n6. Add/Update Subject");
         printf("\n7. View Course and Subject Details");
         printf("\n8. Exit");
 
