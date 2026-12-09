@@ -439,7 +439,6 @@ int main()
                 break;
 
             case 8:
-                exit(0);
                 break;
 
             default:
