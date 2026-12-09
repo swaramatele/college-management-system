@@ -216,7 +216,7 @@ void searchCourse()
         printf("Course Name : %s\n", courses[index].course_name);
         printf("Duration    : %d Years\n", courses[index].duration);
         printf("Fees        : %d\n", courses[index].fees);
-        printf("Teacher ID  : %s\n", courses[index].hod_id);
+        printf("HOD ID  : %s\n", courses[index].hod_id);
     }
 }
 
@@ -325,7 +325,7 @@ void updateCourse()
     printf("\n1. Update Course Name");
     printf("\n2. Update Duration");
     printf("\n3. Update Fees");
-    printf("\n4. Update Teacher ID");
+    printf("\n4. Update HOD ID");
     printf("\nEnter Choice: ");
 
     choice = readInt();
