@@ -281,7 +281,7 @@ void deleteStudent()
     printf("\nStudent deleted successfully!");
 }
 
-int main()
+void studentMenu(void)
 {
     int choice;
 
@@ -293,41 +293,20 @@ int main()
         printf("\n3. Search Student");
         printf("\n4. Update Student");
         printf("\n5. Delete Student");
-        printf("\n6. Exit");
+        printf("\n6. Back");
 
         printf("\n\nEnter your choice: ");
         choice = readInt();
 
         switch(choice)
         {
-            case 1:
-                createStudent();
-                break;
-
-            case 2:
-                viewStudent();
-                break;
-
-            case 3:
-                searchStudent();
-                break;
-
-            case 4:
-                updateStudent();
-                break;
-
-            case 5:
-                deleteStudent();
-                break;
-
-            case 6:
-                printf("\nExiting Student Management System...");
-                exit(0);
-
-            default:
-                printf("\nInvalid choice!");
+            case 1: createStudent(); break;
+            case 2: viewStudent(); break;
+            case 3: searchStudent(); break;
+            case 4: updateStudent(); break;
+            case 5: deleteStudent(); break;
+            case 6: return;
+            default: printf("\nInvalid choice!");
         }
     }
-
-    return 0;
 }
