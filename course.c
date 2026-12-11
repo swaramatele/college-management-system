@@ -32,18 +32,6 @@ struct Course
   struct Semester semesters[MAX_SEMESTERS];
 };
 
- while (1)
-    {
-        if (fgets(input, sizeof(input), stdin) == NULL)
-            return 0;
-
-        if (sscanf(input, " %d %c", &value, &extra) == 1)
-            return value;
-
-        printf("Invalid input");
-    }
-}
-
 struct Course courses[MAX_COURSES] = {0};
 int courseCount = 0;
 
