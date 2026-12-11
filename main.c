@@ -1,10 +1,10 @@
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <mysql.h>
 
-MYSQL *conn;
-
+MYSQL *conn;   
 void connectDB() {
     conn = mysql_init(NULL);
     if (conn == NULL) {
@@ -14,10 +14,9 @@ void connectDB() {
     if (mysql_real_connect(conn, "127.0.0.1", "collegeuser", "college123",
                            "college", 3306, NULL, 0) == NULL) {
         printf("Database connection failed: %s\n", mysql_error(conn));
-        mysql_close(conn);
         exit(1);
     }
-    printf("Connected to MySQL database 'college'.\n");
+    printf("Connected to MySQL.\n");
 }
 
 void clearInput() {
@@ -33,33 +32,17 @@ void readLine(char str[], int size) {
     }
 }
 
-#include "employee.c"
-
-#define main       courseMain
-#define clearInput course_clearInput
-#define readLine   course_readLine
-#define readInt    course_readInt
-#include "course.c"
-#undef main
-#undef clearInput
-#undef readLine
-#undef readInt
-
-#define clearInput student_clearInput
-#define readLine   student_readLine
-#define readInt    student_readInt
-#include "student2.c"
-#undef clearInput
-#undef readLine
-#undef readInt
-
-void courseMenu() { courseMain(); }
+#include "employee.c"  
+#include "course.c"     
+#include "student2.c"    
 
 int main() {
     int choice;
 
     connectDB();
-    initializedcourses();
+    loadEmployees();
+    loadCourses();
+    loadStudents();
 
     do {
         printf("\n===== ADMINISTRATION =====\n");
