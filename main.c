@@ -23,7 +23,6 @@ void readLine(char str[], int size) {
 int main() {
     int choice;
 
-    connectDB();
     loadEmployees();
     loadCourses();
     loadStudents();
@@ -42,7 +41,8 @@ int main() {
             case 1: employeeMenu(); break;
             case 2: courseMenu();   break;
             case 3: studentMenu();  break;
-            case 0: mysql_close(conn); printf("Bye\n"); break;
+            case 0:  printf("Bye\n"); 
+                break;
             default: printf("Invalid choice\n");
         }
     } while (choice != 0);
