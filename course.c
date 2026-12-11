@@ -31,33 +31,8 @@ struct Course
 
   struct Semester semesters[MAX_SEMESTERS];
 };
-void clearInput() 
-{
-    int c = getchar();
-    while (c != '\n')
-        c = getchar();
-}
 
-void readLine(char str[], int size) 
-{
-    fgets(str, size, stdin);
-    int i = 0;
-    while(str[i] != '\0' && str[i] != '\n')
-        i++;
-    if(str[i] == '\n') 
-        str[i] = '\0';
-    else
-        clearInput();
-
-}
-
-int readInt()
-{
-    char input[100];
-    int value;
-    char extra;
-
-    while (1)
+  while (1)
     {
         if (fgets(input, sizeof(input), stdin) == NULL)
             return 0;
