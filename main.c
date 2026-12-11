@@ -2,22 +2,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <mysql.h>
-
-MYSQL *conn;   
-void connectDB() {
-    conn = mysql_init(NULL);
-    if (conn == NULL) {
-        printf("mysql_init failed\n");
-        exit(1);
-    }
-    if (mysql_real_connect(conn, "127.0.0.1", "collegeuser", "college123",
-                           "college", 3306, NULL, 0) == NULL) {
-        printf("Database connection failed: %s\n", mysql_error(conn));
-        exit(1);
-    }
-    printf("Connected to MySQL.\n");
-}
 
 void clearInput() {
     int c;
