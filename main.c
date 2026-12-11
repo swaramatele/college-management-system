@@ -1,5 +1,5 @@
 
-#include <stdio.h>
+ #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -16,26 +16,27 @@ void readLine(char str[], int size) {
     }
 }
 
+int readInt()
+{
+    char input[100];
+    int value;
+    char extra;
+
+    while (1)
+    {
+        if (fgets(input, sizeof(input), stdin) == NULL)
+            return 0;
+
+        if (sscanf(input, " %d %c", &value, &extra) == 1)
+            return value;
+
+        printf("Invalid input. Enter a number: ");
+    }
+}
 
 #include "employee.c"
-#define clearInput course_clearInput
-#define readLine   course_readLine
-#define readInt    course_readInt
-#define main       course_main      
 #include "course.c"
-#undef main
-#undef clearInput
-#undef readLine
-#undef readInt
-#define clearInput student_clearInput
-#define readLine   student_readLine
-#define readInt    student_readInt
-#define main       student_main    
 #include "student2.c"
-#undef main
-#undef clearInput
-#undef readLine
-#undef readInt
 
 int main() {
     int choice;
@@ -51,9 +52,9 @@ int main() {
         clearInput();
 
         switch (choice) {
-            case 1: employeeMenu();  break;
-            case 2: course_main();   break;   
-            case 3: studentMenu();   break;
+            case 1: employeeMenu(); break;
+            case 2: courseMenu();   break;
+            case 3: studentMenu();  break;
             case 0: printf("Bye\n"); break;
             default: printf("Invalid choice\n");
         }
