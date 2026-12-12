@@ -1,10 +1,8 @@
 #include<stdio.h>
 #include<stdlib.h>
 #include<string.h>
-#include<mysql.h>
 
-
-#define MAX_COURSES 5
+#define MAX_COURSES 10
 #define MAX_SEMESTERS 8
 #define MAX_SUBJECTS 6
 
@@ -31,18 +29,6 @@ struct Course
 
   struct Semester semesters[MAX_SEMESTERS];
 };
-
- while (1)
-    {
-        if (fgets(input, sizeof(input), stdin) == NULL)
-            return 0;
-
-        if (sscanf(input, " %d %c", &value, &extra) == 1)
-            return value;
-
-        printf("Invalid input");
-    }
-}
 
 struct Course courses[MAX_COURSES] = {0};
 int courseCount = 0;
