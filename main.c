@@ -1,5 +1,4 @@
-
- #include <stdio.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -40,6 +39,8 @@ int readInt()
 
 int main() {
     int choice;
+    static struct Employee employees[MAX];   
+    int employeeCount = 0;               
 
     do {
         printf("\n===== ADMINISTRATION =====\n");
@@ -52,10 +53,14 @@ int main() {
         clearInput();
 
         switch (choice) {
-            case 1: employeeMenu(); break;
-            case 2: courseMenu();   break;
-            case 3: studentMenu();  break;
-            case 0: printf("Bye\n"); break;
+            case 1: employeeMenu(employees, &employeeCount); 
+             break;   
+            case 2: courseMenu(); 
+             break;
+            case 3: studentMenu(); 
+             break;
+            case 0: printf("Bye\n");
+             break;
             default: printf("Invalid choice\n");
         }
     } while (choice != 0);
