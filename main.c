@@ -36,7 +36,7 @@ int readInt()
 
 #include "employee.c"
 #include "course.c"
-#include "student2.c"
+#include "student.c"
 
 int main() {
     int choice;
