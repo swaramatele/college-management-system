@@ -1,4 +1,3 @@
-
 #include<stdio.h>
 #include<stdlib.h>
 #include<string.h>
@@ -19,6 +18,19 @@ struct Student
 
 struct Student students[MAX_STUDENTS] = {0};
 int studentCount = 0;
+
+int findStudent(int id)
+{
+    int i;
+
+    for(i = 0; i < studentCount; i++)
+    {
+        if(students[i].student_id == id)
+            return i;
+    }
+
+    return -1;
+}
 
 void createStudent()
 {
@@ -94,16 +106,11 @@ void viewStudent()
         printf("\nNo student records found!");
         return;
     }
-
-    printf("\n");
-    printf("\n%-8s %-20s %-5s %-10s %-10s %-15s %-25s %-20s",
+    printf("\n%-8s %-20s %-5s %-10s %-10s %-15s %-20s %-25s",
            "ID", "NAME", "AGE", "GENDER", "COURSE ID", "CONTACT", "EMAIL", "ADDRESS");
-
-    printf("\n");
-
     for(i = 0; i < studentCount; i++)
     {
-        printf("\n%-8d %-20s %-5d %-10s %-10d %-15s %-25s %-20s",
+        printf("\n%-8d %-20s %-5d %-10s %-10d %-15s %-20s %-25s",
                students[i].student_id,
                students[i].name,
                students[i].age,
@@ -113,8 +120,6 @@ void viewStudent()
                students[i].email,
                students[i].address);
     }
-
-    printf("\n");
 }
 
 void searchStudent()
@@ -234,20 +239,38 @@ void studentMenu(void)
         printf("\n3. Search Student");
         printf("\n4. Update Student");
         printf("\n5. Delete Student");
-        printf("\n6. Back");
+        printf("\n6. Exit");
 
         printf("\n\nEnter your choice: ");
         choice = readInt();
 
         switch(choice)
         {
-            case 1: createStudent(); break;
-            case 2: viewStudent(); break;
-            case 3: searchStudent(); break;
-            case 4: updateStudent(); break;
-            case 5: deleteStudent(); break;
-            case 6: return;
-            default: printf("\nInvalid choice!");
+            case 1:
+                createStudent();
+                break;
+
+            case 2:
+                viewStudent();
+                break;
+
+            case 3:
+                searchStudent();
+                break;
+
+            case 4:
+                updateStudent();
+                break;
+
+            case 5:
+                deleteStudent();
+                break;
+
+            case 6:
+                break;
+
+            default:
+                printf("\nInvalid choice!");
         }
     }
 }
