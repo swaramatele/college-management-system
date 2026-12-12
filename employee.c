@@ -12,13 +12,12 @@ void clearInput(void);
 void readline(char str[], int size);
 
 int linearsearch(struct Employee emp[], int n, int id) {
-    for (int i = 0; i < n; i++)
+for (int i = 0; i < n; i++)
     {
-    if (emp[i].id == id) {
-    return i;
-    }
-    }
-     return -1;
+        if (emp[i].id == id) {
+        return i;
+        }}
+return -1;
 }
 
 int displayall(struct Employee emp[], int n) {
@@ -45,7 +44,6 @@ int displayall(struct Employee emp[], int n) {
                emp[i].address,
                emp[i].dept_id);
     }
-
     printf("--------------------------------------------------------------------------------------------------------------------------------\n");
     return 0;
 }
@@ -101,20 +99,20 @@ for (int i = index; i < n - 1; i++)
         emp[i] = emp[i + 1];
     }
 printf("Employee with ID %d deleted successfully.\n", id);
-    return n - 1;
+return n - 1;
 }
 
 int update_id(struct Employee emp[], int n, int id) {
     int choice;
     int index = linearsearch(emp, n, id);
-if (index == -1)
+    if (index == -1)
     {
         printf("Employee not found.\n");
         return n;
     }
- printf("What do you want to update?\n");
-printf("1. Name\n2. Age\n3. Contact\n4. Post\n5. Email\n6. Address\n");
- printf("Choose a field: ");
+    printf("What do you want to update?\n");
+    printf("1. Name\n2. Age\n3. Contact\n4. Post\n5. Email\n6. Address\n");
+    printf("Choose a field: ");
 
     if (scanf("%d", &choice) != 1) {
         clearInput();
@@ -162,8 +160,7 @@ printf("1. Name\n2. Age\n3. Contact\n4. Post\n5. Email\n6. Address\n");
             printf("Invalid choice.\n");
             return n;
     }
-
-    printf("Employee updated successfully.\n");
+printf("Employee updated successfully.\n");
     return n;
 }
 
