@@ -2,7 +2,6 @@
 #include<stdio.h>
 #include<stdlib.h>
 #include<string.h>
-#include<mysql.h>
 
 #define MAX_STUDENTS 100
 
