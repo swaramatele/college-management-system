@@ -19,6 +19,106 @@ struct Student
 struct Student students[MAX_STUDENTS] = {0};
 int studentCount = 0;
 
+
+MYSQL *conn;
+
+// copies every row of the Student table into the array and returns how many it copied
+int loadStudents(struct Student s[]) {
+    int count = 0;
+    if (mysql_query(conn, "SELECT student_id, name, age, gender, course_id, contact, email, address "
+                          "FROM Student ORDER BY student_id")) {
+        printf("Load failed: %s\n", mysql_error(conn));
+        return 0;
+    }
+    MYSQL_RES *res = mysql_store_result(conn);
+    MYSQL_ROW row;
+    while ((row = mysql_fetch_row(res)) != NULL && count < MAX) {
+        s[count].student_id = atoi(row[0]);
+        snprintf(s[count].name, sizeof(s[count].name), "%s", row[1] ? row[1] : "");
+        s[count].age = row[2] ? atoi(row[2]) : 0;
+        snprintf(s[count].gender, sizeof(s[count].gender), "%s", row[3] ? row[3] : "");
+        s[count].course_id = row[4] ? atoi(row[4]) : 0;
+        snprintf(s[count].contact, sizeof(s[count].contact), "%s", row[5] ? row[5] : "");
+        snprintf(s[count].email, sizeof(s[count].email), "%s", row[6] ? row[6] : "");
+        snprintf(s[count].address, sizeof(s[count].address), "%s", row[7] ? row[7] : "");
+        count++;
+    }
+    mysql_free_result(res);
+    return count;
+}
+
+int courseExists(int id) {
+    char query[100];
+    snprintf(query, sizeof(query), "SELECT 1 FROM Course WHERE id = %d", id);
+    if (mysql_query(conn, query)) {
+        printf("Could not check course: %s\n", mysql_error(conn));
+        return 0;
+    }
+    MYSQL_RES *res = mysql_store_result(conn);
+    if (res == NULL) {
+        printf("Could not read result: %s\n", mysql_error(conn));
+        return 0;
+    }
+    int found = (mysql_num_rows(res) > 0);
+    mysql_free_result(res);
+    return found;
+}
+
+
+
+// saves one student in the MySQL table; returns 1 if it worked, 0 if not
+int insertStudent(struct Student *s) {
+    char query[1200], name[201], gender[31], contact[41], email[101], address[201];
+    esc(name, s->name);
+    esc(gender, s->gender);
+    esc(contact, s->contact);
+    esc(email, s->email);
+    esc(address, s->address);
+    snprintf(query, sizeof(query),
+             "INSERT INTO Student (student_id, name, age, gender, course_id, contact, email, address) "
+             "VALUES (%d, '%s', %d, '%s', %d, '%s', '%s', '%s')",
+             s->student_id, name, s->age, gender, s->course_id, contact, email, address);
+
+    if (mysql_query(conn, query)) {
+        printf("Could not save to MySQL: %s\n", mysql_error(conn));
+        return 0;
+    }
+    return 1;
+}
+
+// saves all the fields of one student in MySQL; returns 1 if it worked, 0 if not
+int updateStudentInDB(struct Student *s) {
+    char query[1200], name[201], gender[31], contact[41], email[101], address[201];
+    esc(name, s->name);
+    esc(gender, s->gender);
+    esc(contact, s->contact);
+    esc(email, s->email);
+    esc(address, s->address);
+    snprintf(query, sizeof(query),
+             "UPDATE Student SET name = '%s', age = %d, gender = '%s', course_id = %d, "
+             "contact = '%s', email = '%s', address = '%s' WHERE student_id = %d",
+             name, s->age, gender, s->course_id, contact, email, address, s->student_id);
+
+    if (mysql_query(conn, query)) {
+        printf("Could not update in MySQL: %s\n", mysql_error(conn));
+        return 0;
+    }
+    return 1;
+}
+
+
+// removes one student from the MySQL table; returns 1 if it worked, 0 if not
+int deleteStudentFromDB(int id) {
+    char query[100];
+    snprintf(query, sizeof(query), "DELETE FROM Student WHERE student_id = %d", id);
+
+    if (mysql_query(conn, query)) {
+        printf("Could not delete from MySQL: %s\n", mysql_error(conn));
+        return 0;
+    }
+    return 1;
+}
+
 int findStudent(int id)
 {
     int i;
@@ -239,7 +339,7 @@ void studentMenu(void)
         printf("\n3. Search Student");
         printf("\n4. Update Student");
         printf("\n5. Delete Student");
-        printf("\n6. Back");
+        printf("\n6. Exit");
 
         printf("\n\nEnter your choice: ");
         choice = readInt();
@@ -267,7 +367,7 @@ void studentMenu(void)
                 break;
 
             case 6:
-             return;
+                break;
 
             default:
                 printf("\nInvalid choice!");
