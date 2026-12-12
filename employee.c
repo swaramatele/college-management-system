@@ -1,432 +1,276 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
-
-#define MAX_EMPLOYEES 100
+#define MAX 100
 
 struct Employee
 {
-    int id;
-    char name[101];
-    int dept_id;
-    char address[256];
-    char post[101];
-    int age;
-    double salary;
-    char phone[21];
+    int id, age, dept_id;
+    char name[20], contact[15], post[20], email[50], address[100];
 };
+void clearInput(void);
+void readline(char str[], int size);
 
-struct Employee employees[MAX_EMPLOYEES];
-int employeeCount = 0;
-
-void clearInputBuffer(void)
-{
-    int character;
-
-    while ((character = getchar()) != '\n' && character != EOF)
+int linearsearch(struct Employee emp[], int n, int id) {
+    for (int i = 0; i < n; i++)
     {
+    if (emp[i].id == id) {
+    return i;
     }
+    }
+     return -1;
 }
 
-void readTextLine(char destinationText[], int maximumLength)
-{
-    int character;
-
-    if (fgets(destinationText, maximumLength, stdin) == NULL)
+int displayall(struct Employee emp[], int n) {
+    if (n == 0)
     {
-        destinationText[0] = '\0';
-        return;
-    }
-
-    if (strchr(destinationText, '\n') == NULL)
-    {
-        while ((character = getchar()) != '\n' && character != EOF)
-        {
-        }
-    }
-
-    destinationText[strcspn(destinationText, "\n")] = '\0';
-}
-
-int inputEmployee(int employeeIndex)
-{
-    int existingIndex;
-
-    printf("Employee name: ");
-    readTextLine(employees[employeeIndex].name,
-                 sizeof(employees[employeeIndex].name));
-
-    printf("Employee ID: ");
-    if (scanf("%d", &employees[employeeIndex].id) != 1)
-    {
-        clearInputBuffer();
-        printf("Invalid ID.\n");
+        printf("No employee records found.\n");
         return 0;
     }
-    clearInputBuffer();
 
-    for (existingIndex = 0; existingIndex < employeeCount; existingIndex++)
-    {
-        if (employees[existingIndex].id == employees[employeeIndex].id)
-        {
-            printf("That employee ID is already in use.\n");
-            return 0;
-        }
+    printf("\n");
+    printf("-------------------------------------------------------------------------------------------------------------------------------\n");
+    printf("%-8s %-18s %-6s %-15s %-15s %-25s %-20s %-10s\n",
+           "ID", "NAME", "AGE", "CONTACT", "POST", "EMAIL", "ADDRESS", "DEPT ID");
+    printf("----------------------------------------------------------------------------------------------------------------------------\n");
+
+    for (int i = 0; i < n; i++) {
+        printf("%-8d %-18s %-6d %-15s %-15s %-25s %-20s %-10d\n",
+               emp[i].id,
+               emp[i].name,
+               emp[i].age,
+               emp[i].contact,
+               emp[i].post,
+               emp[i].email,
+               emp[i].address,
+               emp[i].dept_id);
     }
 
-    printf("Department ID: ");
-    if (scanf("%d", &employees[employeeIndex].dept_id) != 1)
-    {
-        clearInputBuffer();
-        printf("Invalid department ID.\n");
-        return 0;
-    }
-    clearInputBuffer();
-
-    printf("Address: ");
-    readTextLine(employees[employeeIndex].address,
-                 sizeof(employees[employeeIndex].address));
-
-    printf("Post: ");
-    readTextLine(employees[employeeIndex].post,
-                 sizeof(employees[employeeIndex].post));
-
-    printf("Age: ");
-    if (scanf("%d", &employees[employeeIndex].age) != 1)
-    {
-        clearInputBuffer();
-        printf("Invalid age.\n");
-        return 0;
-    }
-    clearInputBuffer();
-
-    printf("Salary: ");
-    if (scanf("%lf", &employees[employeeIndex].salary) != 1)
-    {
-        clearInputBuffer();
-        printf("Invalid salary.\n");
-        return 0;
-    }
-    clearInputBuffer();
-
-    printf("Phone: ");
-    readTextLine(employees[employeeIndex].phone,
-                 sizeof(employees[employeeIndex].phone));
-
-    return 1;
+    printf("--------------------------------------------------------------------------------------------------------------------------------\n");
+    return 0;
 }
 
-void displayEmployeeRow(int employeeIndex)
+int create(struct Employee emp[], int n)
 {
-    printf("%-5d | %-20.20s | %-8d | %-18.18s | %-20.20s | %-5d | %-12.2f | %-15.15s\n",
-           employees[employeeIndex].id,
-           employees[employeeIndex].name,
-           employees[employeeIndex].dept_id,
-           employees[employeeIndex].address,
-           employees[employeeIndex].post,
-           employees[employeeIndex].age,
-           employees[employeeIndex].salary,
-           employees[employeeIndex].phone);
+    for (int i = 0; i < n; i++) {
+        printf("\nEmployee %d\n", i + 1);
+
+        printf("Enter employee ID: ");
+        scanf("%d", &emp[i].id);
+        clearInput();
+
+        printf("Enter employee name: ");
+        readline(emp[i].name, sizeof(emp[i].name));
+
+        printf("Enter employee age: ");
+        scanf("%d", &emp[i].age);
+        clearInput();
+
+        printf("Enter employee contact number: ");
+        scanf("%14s", emp[i].contact);
+        clearInput();
+
+        printf("Enter employee post: ");
+        readline(emp[i].post, sizeof(emp[i].post));
+
+        printf("Enter employee email: ");
+        scanf("%49s", emp[i].email);
+        clearInput();
+
+        printf("Enter employee address: ");
+        readline(emp[i].address, sizeof(emp[i].address));
+
+        printf("Enter employee department ID: ");
+        scanf("%d", &emp[i].dept_id);
+        clearInput();
+    }
+
+    return 0;
 }
 
-void searchEmployee(void)
+int deleteby_id(struct Employee emp[], int n, int id)
 {
-    int employeeId;
-    int employeeIndex;
+    int index = linearsearch(emp, n, id);
 
-    printf("Employee ID to search: ");
-    if (scanf("%d", &employeeId) != 1)
-    {
-        clearInputBuffer();
-        printf("Invalid ID.\n");
-        return;
+    if (index == -1) {
+        printf("Employee with ID %d not found.\n", id);
+        return n;
     }
-    clearInputBuffer();
-
-    for (employeeIndex = 0; employeeIndex < employeeCount; employeeIndex++)
+for (int i = index; i < n - 1; i++)
     {
-        if (employees[employeeIndex].id == employeeId)
-        {
-            printf("\n%-5s | %-20s | %-8s | %-18s | %-20s | %-5s | %-12s | %-15s\n",
-                   "ID", "Name", "Dept ID", "Address",
-                   "Post", "Age", "Salary", "Phone");
-            displayEmployeeRow(employeeIndex);
-            return;
-        }
+        emp[i] = emp[i + 1];
     }
-
-    printf("Employee not found.\n");
+printf("Employee with ID %d deleted successfully.\n", id);
+    return n - 1;
 }
 
-void viewAllEmployees(void)
-{
-    int employeeIndex;
-
-    if (employeeCount == 0)
-    {
-        printf("No employee records available.\n");
-        return;
-    }
-
-    printf("\n%-5s | %-20s | %-8s | %-18s | %-20s | %-5s | %-12s | %-15s\n",
-           "ID", "Name", "Dept ID", "Address",
-           "Post", "Age", "Salary", "Phone");
-
-    for (employeeIndex = 0; employeeIndex < employeeCount; employeeIndex++)
-    {
-        displayEmployeeRow(employeeIndex);
-    }
-}
-
-void updateEmployee(void)
-{
-    int employeeId;
-    int employeeIndex;
-    int fieldChoice;
-    int newIntegerValue;
-    int otherIndex;
-    double newSalary;
-
-    printf("Employee ID to update: ");
-    if (scanf("%d", &employeeId) != 1)
-    {
-        clearInputBuffer();
-        printf("Invalid ID.\n");
-        return;
-    }
-    clearInputBuffer();
-
-    for (employeeIndex = 0; employeeIndex < employeeCount; employeeIndex++)
-    {
-        if (employees[employeeIndex].id == employeeId)
-        {
-            break;
-        }
-    }
-
-    if (employeeIndex == employeeCount)
+int update_id(struct Employee emp[], int n, int id) {
+    int choice;
+    int index = linearsearch(emp, n, id);
+if (index == -1)
     {
         printf("Employee not found.\n");
-        return;
+        return n;
     }
+ printf("What do you want to update?\n");
+printf("1. Name\n2. Age\n3. Contact\n4. Post\n5. Email\n6. Address\n");
+ printf("Choose a field: ");
 
-    printf("Field to update:\n");
-    printf("1. Name  2. Department ID  3. Address  4. Post\n");
-    printf("5. Age   6. Salary         7. Phone    8. Employee ID\n");
-    printf("Choose a field: ");
-
-    if (scanf("%d", &fieldChoice) != 1)
-    {
-        clearInputBuffer();
+    if (scanf("%d", &choice) != 1) {
+        clearInput();
         printf("Invalid choice.\n");
-        return;
+        return n;
     }
-    clearInputBuffer();
+    clearInput();
 
-    switch (fieldChoice)
+    switch (choice)
     {
         case 1:
-            printf("New name: ");
-            readTextLine(employees[employeeIndex].name,
-                         sizeof(employees[employeeIndex].name));
+            printf("Enter new name: ");
+            readline(emp[index].name, sizeof(emp[index].name));
             break;
 
         case 2:
-            printf("New department ID: ");
-            if (scanf("%d", &newIntegerValue) != 1)
-            {
-                clearInputBuffer();
-                printf("Invalid department ID.\n");
-                return;
-            }
-            clearInputBuffer();
-            employees[employeeIndex].dept_id = newIntegerValue;
+            printf("Enter new age: ");
+            scanf("%d", &emp[index].age);
+            clearInput();
             break;
 
         case 3:
-            printf("New address: ");
-            readTextLine(employees[employeeIndex].address,
-                         sizeof(employees[employeeIndex].address));
+            printf("Enter new contact number: ");
+            scanf("%14s", emp[index].contact);
+            clearInput();
             break;
 
         case 4:
-            printf("New post: ");
-            readTextLine(employees[employeeIndex].post,
-                         sizeof(employees[employeeIndex].post));
+            printf("Enter new post: ");
+            readline(emp[index].post, sizeof(emp[index].post));
             break;
 
         case 5:
-            printf("New age: ");
-            if (scanf("%d", &newIntegerValue) != 1)
-            {
-                clearInputBuffer();
-                printf("Invalid age.\n");
-                return;
-            }
-            clearInputBuffer();
-            employees[employeeIndex].age = newIntegerValue;
+            printf("Enter new email: ");
+            scanf("%49s", emp[index].email);
+            clearInput();
             break;
 
         case 6:
-            printf("New salary: ");
-            if (scanf("%lf", &newSalary) != 1)
-            {
-                clearInputBuffer();
-                printf("Invalid salary.\n");
-                return;
-            }
-            clearInputBuffer();
-            employees[employeeIndex].salary = newSalary;
-            break;
-
-        case 7:
-            printf("New phone: ");
-            readTextLine(employees[employeeIndex].phone,
-                         sizeof(employees[employeeIndex].phone));
-            break;
-
-        case 8:
-            printf("New employee ID: ");
-            if (scanf("%d", &newIntegerValue) != 1)
-            {
-                clearInputBuffer();
-                printf("Invalid ID.\n");
-                return;
-            }
-            clearInputBuffer();
-
-            for (otherIndex = 0; otherIndex < employeeCount; otherIndex++)
-            {
-                if (otherIndex != employeeIndex &&
-                    employees[otherIndex].id == newIntegerValue)
-                {
-                    printf("That employee ID is already in use.\n");
-                    return;
-                }
-            }
-            employees[employeeIndex].id = newIntegerValue;
+            printf("Enter new address: ");
+            readline(emp[index].address, sizeof(emp[index].address));
             break;
 
         default:
-            printf("Choose a field from 1 to 8.\n");
-            return;
+            printf("Invalid choice.\n");
+            return n;
     }
 
-    printf("Employee updated.\n");
+    printf("Employee updated successfully.\n");
+    return n;
 }
 
-void deleteEmployee(void)
-{
-    int employeeId;
-    int employeeIndex;
-    int nextIndex;
+void employeeMenu(struct Employee emp[], int *employeeCount) {
+    int choice;
+    int id;
 
-    printf("Employee ID to delete: ");
-    if (scanf("%d", &employeeId) != 1)
+    do
     {
-        clearInputBuffer();
-        printf("Invalid ID.\n");
-        return;
-    }
-    clearInputBuffer();
+        printf("\n===== EMPLOYEE MENU =====\n");
+        printf("1. Create details\n");
+        printf("2. Display details\n");
+        printf("3. Search by employee ID\n");
+        printf("4. Delete by employee ID\n");
+        printf("5. Update by employee ID\n");
+        printf("6. Back to main menu\n");
+        printf("Enter your choice: ");
 
-    for (employeeIndex = 0; employeeIndex < employeeCount; employeeIndex++)
-    {
-        if (employees[employeeIndex].id == employeeId)
+        if (scanf("%d", &choice) != 1)
         {
-            break;
-        }
-    }
-
-    if (employeeIndex == employeeCount)
-    {
-        printf("Employee not found.\n");
-        return;
-    }
-
-    for (nextIndex = employeeIndex; nextIndex < employeeCount - 1; nextIndex++)
-    {
-        employees[nextIndex] = employees[nextIndex + 1];
-    }
-
-    employeeCount--;
-    printf("Employee deleted.\n");
-}
-
-void employeeMenu(void)
-{
-    int menuChoice;
-
-    printf("Enter details for Employee 1:\n");
-
-    while (!inputEmployee(employeeCount))
-    {
-        printf("Please enter Employee 1's details again.\n");
-    }
-    employeeCount++;
-
-    while (1)
-    {
-        printf("\nEMPLOYEE MENU\n");
-        printf("1. Add employee\n");
-        printf("2. View all employees\n");
-        printf("3. Search by ID\n");
-        printf("4. Update one field\n");
-        printf("5. Delete employee\n");
-        printf("6. Back\n");
-        printf("Choose an option: ");
-
-        if (scanf("%d", &menuChoice) != 1)
-        {
-            clearInputBuffer();
+            clearInput();
             printf("Invalid choice.\n");
             continue;
         }
-        clearInputBuffer();
+        clearInput();
 
-        switch (menuChoice)
-        {
+        switch (choice) {
             case 1:
-                if (employeeCount == MAX_EMPLOYEES)
-                {
-                    printf("The limit of 100 employees has been reached.\n");
-                }
-                else
-                {
-                    printf("Enter details for Employee %d:\n", employeeCount + 1);
+            {
+                int count;
 
-                    if (inputEmployee(employeeCount))
-                    {
-                        employeeCount++;
-                        printf("Employee added.\n");
-                    }
-                    else
-                    {
-                        printf("Employee was not added. Choose Add to try again.\n");
-                    }
+                printf("How many employees do you want to add? ");
+                if (scanf("%d", &count) != 1)
+                {
+                    clearInput();
+                    printf("Invalid number.\n");
+                    break;
                 }
+                clearInput();
+
+                if (count <= 0 || *employeeCount + count > MAX) {
+                    printf("Invalid number of employees.\n");
+                    break;
+                }
+
+                create(emp + *employeeCount, count);
+                *employeeCount += count;
                 break;
+            }
 
             case 2:
-                viewAllEmployees();
+                displayall(emp, *employeeCount);
                 break;
 
             case 3:
-                searchEmployee();
+            {
+                printf("Enter the employee ID to search: ");
+                if (scanf("%d", &id) != 1) {
+                    clearInput();
+                    printf("Invalid ID.\n");
+                    break;
+                }
+                clearInput();
+
+                int index = linearsearch(emp, *employeeCount, id);
+
+                if (index == -1)
+                {
+                    printf("Employee not found.\n");
+                }
+                else {
+                    displayall(emp + index, 1);
+                }
                 break;
+            }
 
             case 4:
-                updateEmployee();
+                printf("Enter the employee ID to delete: ");
+                if (scanf("%d", &id) != 1)
+                {
+                    clearInput();
+                    printf("Invalid ID.\n");
+                    break;
+                }
+                clearInput();
+
+                *employeeCount = deleteby_id(emp, *employeeCount, id);
                 break;
 
             case 5:
-                deleteEmployee();
+                printf("Enter the employee ID to update: ");
+                if (scanf("%d", &id) != 1) {
+                    clearInput();
+                    printf("Invalid ID.\n");
+                    break;
+                }
+                clearInput();
+
+                update_id(emp, *employeeCount, id);
                 break;
 
             case 6:
-                return;
+                break;
 
             default:
-                printf("Choose a number from 1 to 6.\n");
+                printf("Invalid choice. Please choose 1 to 6.\n");
         }
-    }
+
+    } while (choice != 6);
 }
