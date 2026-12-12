@@ -1,10 +1,8 @@
 #include<stdio.h>
 #include<stdlib.h>
 #include<string.h>
-#include<mysql.h>
 
-
-#define MAX_COURSES 5
+#define MAX_COURSES 10
 #define MAX_SEMESTERS 8
 #define MAX_SUBJECTS 6
 
