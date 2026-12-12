@@ -115,7 +115,7 @@ int findCourse(int id)
         return;
     }
 
-    courses[courseCount].course_id = id;
+    memset(&courses[courseCount], 0, sizeof(courses[courseCount])); courses[courseCount].course_id = id;
 
     printf("Enter Course Name: ");
     readLine(courses[courseCount].course_name, 100);
@@ -183,7 +183,7 @@ void searchCourse()
 
 void addSubjectDetails()
 {
-    char id;
+    int id;
     int index, sem, sub;
 
     printf("\nEnter Course ID: ");
@@ -193,7 +193,7 @@ void addSubjectDetails()
 
     if (index == -1)
     {
-        printf("\nCOURSE FOUND IN THE DATA\n");
+        printf("\nCOURSE NOT FOUND IN THE DATA\n");
         return;
     }
 
@@ -349,7 +349,7 @@ void courseMenu(void)
 {
     int choice;
 
-    initializedcourses();
+    static int loaded = 0; if (!loaded) { initializedcourses(); loaded = 1; }
 
     do
     {

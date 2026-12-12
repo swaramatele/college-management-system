@@ -9,7 +9,7 @@ struct Employee
     char name[20], contact[15], post[20], email[50], address[100];
 };
 void clearInput(void);
-void readline(char str[], int size);
+void readLine(char str[], int size);
 
 int linearsearch(struct Employee emp[], int n, int id) {
 for (int i = 0; i < n; i++)
@@ -58,7 +58,7 @@ int create(struct Employee emp[], int n)
         clearInput();
 
         printf("Enter employee name: ");
-        readline(emp[i].name, sizeof(emp[i].name));
+        readLine(emp[i].name, sizeof(emp[i].name));
 
         printf("Enter employee age: ");
         scanf("%d", &emp[i].age);
@@ -69,14 +69,14 @@ int create(struct Employee emp[], int n)
         clearInput();
 
         printf("Enter employee post: ");
-        readline(emp[i].post, sizeof(emp[i].post));
+        readLine(emp[i].post, sizeof(emp[i].post));
 
         printf("Enter employee email: ");
         scanf("%49s", emp[i].email);
         clearInput();
 
         printf("Enter employee address: ");
-        readline(emp[i].address, sizeof(emp[i].address));
+        readLine(emp[i].address, sizeof(emp[i].address));
 
         printf("Enter employee department ID: ");
         scanf("%d", &emp[i].dept_id);
@@ -125,7 +125,7 @@ int update_id(struct Employee emp[], int n, int id) {
     {
         case 1:
             printf("Enter new name: ");
-            readline(emp[index].name, sizeof(emp[index].name));
+            readLine(emp[index].name, sizeof(emp[index].name));
             break;
 
         case 2:
@@ -142,7 +142,7 @@ int update_id(struct Employee emp[], int n, int id) {
 
         case 4:
             printf("Enter new post: ");
-            readline(emp[index].post, sizeof(emp[index].post));
+            readLine(emp[index].post, sizeof(emp[index].post));
             break;
 
         case 5:
@@ -153,7 +153,7 @@ int update_id(struct Employee emp[], int n, int id) {
 
         case 6:
             printf("Enter new address: ");
-            readline(emp[index].address, sizeof(emp[index].address));
+            readLine(emp[index].address, sizeof(emp[index].address));
             break;
 
         default:

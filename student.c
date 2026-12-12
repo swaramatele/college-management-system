@@ -239,7 +239,7 @@ void studentMenu(void)
         printf("\n3. Search Student");
         printf("\n4. Update Student");
         printf("\n5. Delete Student");
-        printf("\n6. Exit");
+        printf("\n6. Back");
 
         printf("\n\nEnter your choice: ");
         choice = readInt();
@@ -267,7 +267,7 @@ void studentMenu(void)
                 break;
 
             case 6:
-             break;
+             return;
 
             default:
                 printf("\nInvalid choice!");
