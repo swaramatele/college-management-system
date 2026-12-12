@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-void clearInput() {
+void clearInput(void) {
     int c;
     while ((c = getchar()) != '\n' && c != EOF);
 }
