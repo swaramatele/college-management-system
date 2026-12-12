@@ -20,64 +20,6 @@ struct Student
 struct Student students[MAX_STUDENTS] = {0};
 int studentCount = 0;
 
-void clearInput()
-{
-    int c = getchar();
-
-    while(c != '\n' && c != EOF)
-        c = getchar();
-}
-
-void readLine(char str[], int size)
-{
-    if(fgets(str, size, stdin) == NULL)
-    {
-        str[0] = '\0';
-        return;
-    }
-
-    int i = 0;
-
-    while(str[i] != '\0' && str[i] != '\n')
-        i++;
-
-    if(str[i] == '\n')
-        str[i] = '\0';
-    else
-        clearInput();
-}
-
-int readInt()
-{
-    char input[100];
-    int value;
-    char extra;
-
-    while(1)
-    {
-        if(fgets(input, sizeof(input), stdin) == NULL)
-            return 0;
-
-        if(sscanf(input, " %d %c", &value, &extra) == 1)
-            return value;
-
-        printf("Invalid input. Enter a number: ");
-    }
-}
-
-int findStudent(int id)
-{
-    int i;
-
-    for(i = 0; i < studentCount; i++)
-    {
-        if(students[i].student_id == id)
-            return i;
-    }
-
-    return -1;
-}
-
 void createStudent()
 {
     int id;
