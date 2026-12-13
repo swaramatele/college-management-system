@@ -110,6 +110,7 @@ int create(struct Employee emp[], int n)
 
         printf("Enter employee phone: ");
         readLine(emp[i].phone, sizeof(emp[i].phone));
+        clearInput();
 
         printf("Enter employee email: ");
         readLine(emp[i].email, sizeof(emp[i].email));
@@ -273,14 +274,29 @@ void employeeMenu(struct Employee emp[], int *employeeCount)
         switch (choice)
         {
             case 1:
-                if (*employeeCount >= MAX)
-                    printf("Employee list is full.\n");
-                else
-                {
-                    int added = create(emp + *employeeCount, 1);
-                    *employeeCount += added;
-                }
+        {
+            int n;
+
+            printf("How many employees do you want to add? ");
+            if (scanf("%d", &n) != 1)
+            {
+                clearInput();
+                printf("Invalid number.\n");
                 break;
+            }
+            clearInput();
+
+            if (n <= 0 || *employeeCount + n > MAX)
+            {
+                printf("Invalid number of employees.\n");
+                break;
+            }
+
+            int added = create(emp + *employeeCount, n);
+            *employeeCount += added;
+            printf("%d of %d employees added.\n", added, n);
+            break;
+        }
 
             case 2:
                 displayall(emp, *employeeCount);
