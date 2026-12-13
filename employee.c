@@ -15,7 +15,6 @@ struct Employee
     char address[100];
 };
 
-/* Provided by the shared program */
 extern MYSQL *conn;
 void clearInput(void);
 void readLine(char str[], int size);
@@ -48,8 +47,8 @@ int loadEmployees(struct Employee emp[])
         snprintf(emp[count].address, sizeof(emp[count].address), "%s", row[3] ? row[3] : "");
         snprintf(emp[count].post, sizeof(emp[count].post), "%s", row[4] ? row[4] : "");
         emp[count].age = atoi(row[5]);
-        snprintf(emp[count].phone, sizeof(emp[count].phone), "%s", row[7] ? row[7] : "");
-        snprintf(emp[count].email, sizeof(emp[count].email), "%s", row[8] ? row[8] : "");
+        snprintf(emp[count].phone, sizeof(emp[count].phone), "%s", row[6] ? row[6] : "");
+        snprintf(emp[count].email, sizeof(emp[count].email), "%s", row[7] ? row[7] : "");
         count++;
     }
 
@@ -75,7 +74,7 @@ int displayall(struct Employee emp[], int n)
         return 0;
     }
 
-    printf("%-6s %-18s %-8s %-15s %-12s %-5s %-10s %-11s %-25s\n",
+    printf("%-6s %-18s %-8s %-15s %-12s %-5s %-15s %-15s \n",
            "ID", "NAME", "DEPT ID", "ADDRESS", "POST",
            "AGE",  "PHONE", "EMAIL");
 
@@ -128,8 +127,8 @@ int create(struct Employee emp[], int n)
         char query[800];
         snprintf(query, sizeof(query),
             "INSERT INTO employee "
-            "(id, name, dept_id, address, post, age, salary, phone, email) "
-            "VALUES (%d, '%s', %d, '%s', '%s', %d, '%s', '%s')",
+            "(id, name, dept_id, address, post, age, phone, email) "
+            "VALUES (%d, '%s', %d, '%s', '%s',  '%s', '%s')",
             emp[i].id, emp[i].name, emp[i].dept_id,
             emp[i].address, emp[i].post, emp[i].age,
             emp[i].phone, emp[i].email);
@@ -137,8 +136,9 @@ int create(struct Employee emp[], int n)
         if (mysql_query(conn, query))
         {
             printf("Could not save employee: %s\n", mysql_error(conn));
-            return emp[saved]=emp[i];
-        }
+           }
+        emp[saved]=emp[i];
+        saved++;
     }
 
     return saved;
@@ -231,7 +231,7 @@ int update_id(struct Employee emp[], int n, int id)
     char query[800];
     snprintf(query, sizeof(query),
         "UPDATE employee SET name='%s', dept_id=%d, address='%s', "
-        "post='%s', age=%d, salary=%d, phone='%s', email='%s' WHERE id=%d",
+        "post='%s', age=%d,  phone='%s', email='%s' WHERE id=%d",
         emp[index].name, emp[index].dept_id, emp[index].address,
         emp[index].post, emp[index].age, 
         emp[index].phone, emp[index].email, emp[index].id);
