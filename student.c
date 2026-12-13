@@ -296,7 +296,11 @@ void updateStudent()
 
     printf("Enter New Address: ");
     readLine(students[index].address, 100);
-
+        if (!updateStudentInDB(&students[index]))
+    {
+        studentCount = loadStudents(students);   
+        return;
+    }
     printf("\nStudent updated successfully!");
 }
 
@@ -310,7 +314,8 @@ void deleteStudent()
     index = findStudent(id);
 
     if(index == -1)
-    {
+    {     if (!deleteStudentFromDB(id))
+        return;
         printf("\nStudent not found!");
         return;
     }
