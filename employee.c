@@ -80,7 +80,7 @@ int displayall(struct Employee emp[], int n)
 
     for (int i = 0; i < n; i++)
     {
-        printf("%-6d %-18s %-8d %-15s %-12s %-5d %-10d %-11s %-25s\n",
+        printf("%-6d %-18s %-8d %-15s %-12s %-5d  %-11s %-25s\n",
                emp[i].id, emp[i].name, emp[i].dept_id,
                emp[i].address, emp[i].post, emp[i].age,
                  emp[i].phone, emp[i].email);
@@ -128,7 +128,7 @@ int create(struct Employee emp[], int n)
         snprintf(query, sizeof(query),
             "INSERT INTO employee "
             "(id, name, dept_id, address, post, age, phone, email) "
-            "VALUES (%d, '%s', %d, '%s', '%s',  '%s', '%s')",
+            "VALUES (%d, '%s', %d, '%s', '%s', %d , '%s', '%s')",
             emp[i].id, emp[i].name, emp[i].dept_id,
             emp[i].address, emp[i].post, emp[i].age,
             emp[i].phone, emp[i].email);
@@ -136,7 +136,8 @@ int create(struct Employee emp[], int n)
         if (mysql_query(conn, query))
         {
             printf("Could not save employee: %s\n", mysql_error(conn));
-           }
+            continue;
+        }
         emp[saved]=emp[i];
         saved++;
     }
