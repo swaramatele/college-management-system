@@ -19,10 +19,7 @@ struct Student
 struct Student students[MAX_STUDENTS] = {0};
 int studentCount = 0;
 
-
-MYSQL *conn;
-
-// copies every row of the Student table into the array and returns how many it copied
+    
 int loadStudents(struct Student s[]) {
     int count = 0;
     if (mysql_query(conn, "SELECT student_id, name, age, gender, course_id, contact, email, address "
@@ -65,8 +62,6 @@ int courseExists(int id) {
 }
 
 
-
-// saves one student in the MySQL table; returns 1 if it worked, 0 if not
 int insertStudent(struct Student *s) {
     char query[1200], name[201], gender[31], contact[41], email[101], address[201];
     esc(name, s->name);
@@ -86,7 +81,6 @@ int insertStudent(struct Student *s) {
     return 1;
 }
 
-// saves all the fields of one student in MySQL; returns 1 if it worked, 0 if not
 int updateStudentInDB(struct Student *s) {
     char query[1200], name[201], gender[31], contact[41], email[101], address[201];
     esc(name, s->name);
@@ -107,7 +101,6 @@ int updateStudentInDB(struct Student *s) {
 }
 
 
-// removes one student from the MySQL table; returns 1 if it worked, 0 if not
 int deleteStudentFromDB(int id) {
     char query[100];
     snprintf(query, sizeof(query), "DELETE FROM Student WHERE student_id = %d", id);
