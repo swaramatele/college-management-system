@@ -314,13 +314,13 @@ void deleteStudent()
     index = findStudent(id);
 
     if(index == -1)
-    {     if (!deleteStudentFromDB(id))
-        return;
+    {    
         printf("\nStudent not found!");
         return;
     }
-
-    for(i = index; i < studentCount - 1; i++)
+     if (!deleteStudentFromDB(id))
+        return;
+     for(i = index; i < studentCount - 1; i++)
     {
         students[i] = students[i + 1];
     }
