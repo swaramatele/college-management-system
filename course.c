@@ -1,6 +1,7 @@
 #include<stdio.h>
 #include<stdlib.h>
 #include<string.h>
+#include<mysql.h>
 
 #define MAX_COURSES 10
 #define MAX_SEMESTERS 8
@@ -33,56 +34,98 @@ struct Course
 struct Course courses[MAX_COURSES] = {0};
 int courseCount = 0;
 
+int findCourse(int id);
+
 void initializedcourses()
 {
-     int i;
-     courseCount = 5;
+    MYSQL_RES *res;
+    MYSQL_ROW row;
+
+    memset(courses, 0, sizeof(courses));
+    courseCount = 0;
+
+    res = selectRows("SELECT id, name, duration_years, fees, hod_id FROM Course ORDER BY id");
+    if (res == NULL)
+        return;
+    while ((row = mysql_fetch_row(res)) != NULL && courseCount < MAX_COURSES)
     {
-        courses[0].course_id = 101;
-        strcpy(courses[0].course_name, "COMPUTER ENGINEERING");
-        courses[0].duration = 4;
-        courses[0].fees = 150000;
-        strcpy(courses[0].hod_id, "SCOEHOD1");
-
-        courses[1].course_id = 102;
-        strcpy(courses[1].course_name, "INFORMATION TECHNOLOGY");
-        courses[1].duration = 4;
-        courses[1].fees = 140000;
-        strcpy(courses[1].hod_id, "SCOEHOD2");
-
-        courses[2].course_id = 103;
-        strcpy(courses[2].course_name, "CSE(AIML)");
-        courses[2].duration = 4;
-        courses[2].fees = 240000;
-        strcpy(courses[2].hod_id, "SCOEHOD3");
-
-        courses[3].course_id = 104;
-        strcpy(courses[3].course_name, "CSE(DS)");
-        courses[3].duration = 4;
-        courses[3].fees = 230000;
-        strcpy(courses[3].hod_id, "SCOEHOD4");
-
-        courses[4].course_id = 105;
-        strcpy(courses[4].course_name, "CIVIL ENGINEERING");
-        courses[4].duration = 4;
-        courses[4].fees = 130000;
-        strcpy(courses[4].hod_id, "SCOEHOD5");
-    };
-
-    for (i = 0; i < MAX_COURSES; i++)
-    {
-        int j, k;
-
-        for (j = 0; j < MAX_SEMESTERS; j++)
-        {
-            courses[i].semesters[j].semester_no = j + 1;
-
-            for (k = 0; k < MAX_SUBJECTS; k++)
-            {
-                courses[i].semesters[j].subjects[k].subject_id = 0;
-            }
-        }
+        struct Course *c = &courses[courseCount++];
+        c->course_id = atoi(row[0]);
+        snprintf(c->course_name, sizeof(c->course_name), "%s", row[1]);
+        c->duration = atoi(row[2]);
+        c->fees = atoi(row[3]);
+        snprintf(c->hod_id, sizeof(c->hod_id), "%s", row[4] ? row[4] : "");
     }
+    mysql_free_result(res);
+
+    res = selectRows("SELECT course_id, semester_no, subject_no, subject_id, subject_name, faculty_id "
+                     "FROM CourseSubject");
+    if (res == NULL)
+        return;
+    while ((row = mysql_fetch_row(res)) != NULL)
+    {
+        int index = findCourse(atoi(row[0]));
+        int sem = atoi(row[1]);
+        int sub = atoi(row[2]);
+
+        if (index == -1 || sem < 1 || sem > MAX_SEMESTERS || sub < 1 || sub > MAX_SUBJECTS)
+            continue;
+
+        struct Subject *s = &courses[index].semesters[sem - 1].subjects[sub - 1];
+        s->subject_id = atoi(row[3]);
+        snprintf(s->subject_name, sizeof(s->subject_name), "%s", row[4]);
+        snprintf(s->faculty_name, sizeof(s->faculty_name), "%s", row[5] ? row[5] : "");
+    }
+    mysql_free_result(res);
+}
+
+int insertCourse(struct Course *c)
+{
+    char query[800], name[201], hod[51];
+    esc(name, c->course_name);
+    esc(hod, c->hod_id);
+    snprintf(query, sizeof(query),
+             "INSERT INTO Course (id, name, duration_years, fees, hod_id) "
+             "VALUES (%d, '%s', %d, %d, '%s')",
+             c->course_id, name, c->duration, c->fees, hod);
+    return runQuery(query);
+}
+
+int updateCourseInDB(struct Course *c)
+{
+    char query[800], name[201], hod[51];
+    esc(name, c->course_name);
+    esc(hod, c->hod_id);
+    snprintf(query, sizeof(query),
+             "UPDATE Course SET name = '%s', duration_years = %d, fees = %d, hod_id = '%s' "
+             "WHERE id = %d",
+             name, c->duration, c->fees, hod, c->course_id);
+    return runQuery(query);
+}
+
+int deleteCourseFromDB(int id)
+{
+    char query[100];
+    snprintf(query, sizeof(query), "DELETE FROM Course WHERE id = %d", id);
+    return runQuery(query);
+}
+
+int saveSubjectInDB(int course_id, int sem, int sub, int isNew, struct Subject *s)
+{
+    char query[800], name[201], faculty[201];
+    esc(name, s->subject_name);
+    esc(faculty, s->faculty_name);
+    if (isNew)
+        snprintf(query, sizeof(query),
+                 "INSERT INTO CourseSubject (course_id, semester_no, subject_no, subject_id, subject_name, faculty_id) "
+                 "VALUES (%d, %d, %d, %d, '%s', '%s')",
+                 course_id, sem, sub, s->subject_id, name, faculty);
+    else
+        snprintf(query, sizeof(query),
+                 "UPDATE CourseSubject SET subject_id = %d, subject_name = '%s', faculty_id = '%s' "
+                 "WHERE course_id = %d AND semester_no = %d AND subject_no = %d",
+                 s->subject_id, name, faculty, course_id, sem, sub);
+    return runQuery(query);
 }
 
 int findCourse(int id)
@@ -129,6 +172,9 @@ int findCourse(int id)
     printf("Enter Head of Department ID: ");
     readLine(courses[courseCount].hod_id, 25);
 
+    if (!insertCourse(&courses[courseCount]))
+        return;
+
     courseCount++;
 
     printf("\nCOURSE CREATED SUCCESSFULLY\n");
@@ -138,12 +184,15 @@ void viewCourse()
 {
     int i;
 
+    printf("================================================================================\n");
     printf("\nCOURSE DETAILS\n");
+    printf("================================================================================\n");
 
     printf("\n");
-
+    
     printf("%-12s %-42s %-12s %-12s %-15s\n",
         "Course ID", "Course Name", "Duration", "Fees", "HOD ID");
+    printf("--------------------------------------------------------------------------------\n");
 
     for(i = 0; i < courseCount; i++)
     {
@@ -154,6 +203,7 @@ void viewCourse()
        courses[i].fees,
        courses[i].hod_id);
     }
+    printf("================================================================================\n");
      printf("Total Courses: %d\n", courseCount);
 }
 
@@ -215,18 +265,22 @@ void addSubjectDetails()
         return;
     }
 
+    struct Subject *slot = &courses[index].semesters[sem - 1].subjects[sub - 1];
+    struct Subject entry = {0};
+
     printf("Enter Subject ID: ");
-    courses[index].semesters[sem - 1].subjects[sub - 1].subject_id =
-        readInt();
+    entry.subject_id = readInt();
 
     printf("Enter Subject Name: ");
-    readLine(courses[index].semesters[sem - 1].subjects[sub - 1].subject_name,
-        100);
+    readLine(entry.subject_name, 100);
 
     printf("Enter Faculty Name: ");
-    readLine(courses[index].semesters[sem - 1].subjects[sub - 1].faculty_name,
-        100);
+    readLine(entry.faculty_name, 100);
 
+    if (!saveSubjectInDB(id, sem, sub, slot->subject_id == 0, &entry))
+        return;
+
+    *slot = entry;
     printf("\nSUBJECT DETAILS SAVED SUCCESSFULLY IN DATA\n");
 }
 
@@ -248,10 +302,13 @@ void viewCoursesubjectDetails()
 
     for (i = 0; i < MAX_SEMESTERS; i++)
     {
+        printf("================================================================================\n");
         printf("\n SEMESTER %d \n", i + 1);
+        printf("================================================================================\n");
 
         printf("%-35s %-35s %-35s\n",
                "Subject ID", "Subject Name", "Faculty Name");
+        printf("--------------------------------------------------------------------------------\n");
 
         for (j = 0; j < MAX_SUBJECTS; j++)
         {
@@ -266,6 +323,7 @@ void viewCoursesubjectDetails()
                        s->faculty_name);
             }
         }
+        printf("================================================================================\n");
     }
 }
 void updateCourse()
@@ -318,6 +376,12 @@ void updateCourse()
             return;
     }
 
+    if (!updateCourseInDB(&courses[index]))
+    {
+        initializedcourses();
+        return;
+    }
+
     printf("\nCOURSE UPDATED SUCCESSFULLY IN THE DATA\n");
 }
 void deleteCourse()
@@ -335,6 +399,9 @@ void deleteCourse()
         return;
     }
 
+    if (!deleteCourseFromDB(id))
+        return;
+
     for (i = index; i < courseCount - 1; i++)
     {
         courses[i] = courses[i + 1];
@@ -349,12 +416,12 @@ void courseMenu(void)
 {
     int choice;
 
-    static int loaded = 0; if (!loaded) { initializedcourses(); loaded = 1; }
 
     do
     {
-
+        printf("\n================================");
         printf("\nCOURSE MANAGEMENT SYSTEM\n");
+        printf("\n================================");
         printf("\n");
 
         printf("\n1. Create Course");
