@@ -185,7 +185,12 @@ void createStudent()
     printf("Enter Address: ");
     readLine(students[studentCount].address, 100);
 
-    studentCount++;
+   if (!insertStudent(&students[studentCount]))
+   {
+    printf("\nCould not save student.");
+    return;
+ }
+studentCount++;
 
     printf("\nStudent added successfully!");
 }
@@ -360,7 +365,7 @@ void studentMenu(void)
                 break;
 
             case 6:
-                break;
+                return;
 
             default:
                 printf("\nInvalid choice!");
