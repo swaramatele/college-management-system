@@ -25,7 +25,7 @@ int loadEmployees(struct Employee emp[])
 
     if (mysql_query(conn,
         "SELECT id, name, dept_id, address, post, age, phone, email "
-        "FROM employee"))
+        "FROM Employee"))
     {
         printf("Load failed: %s\n", mysql_error(conn));
         return 0;
@@ -126,7 +126,7 @@ int create(struct Employee emp[], int n)
 
         char query[800];
         snprintf(query, sizeof(query),
-            "INSERT INTO employee "
+            "INSERT INTO Employee "
             "(id, name, dept_id, address, post, age, phone, email) "
             "VALUES (%d, '%s', %d, '%s', '%s', %d , '%s', '%s')",
             emp[i].id, emp[i].name, emp[i].dept_id,
@@ -157,7 +157,7 @@ int deleteby_id(struct Employee emp[], int n, int id)
 
     char query[100];
     snprintf(query, sizeof(query),
-             "DELETE FROM employee WHERE id = %d", id);
+             "DELETE FROM Employee WHERE id = %d", id);
 
     if (mysql_query(conn, query))
     {
@@ -231,7 +231,7 @@ int update_id(struct Employee emp[], int n, int id)
 
     char query[800];
     snprintf(query, sizeof(query),
-        "UPDATE employee SET name='%s', dept_id=%d, address='%s', "
+        "UPDATE Employee SET name='%s', dept_id=%d, address='%s', "
         "post='%s', age=%d,  phone='%s', email='%s' WHERE id=%d",
         emp[index].name, emp[index].dept_id, emp[index].address,
         emp[index].post, emp[index].age, 
