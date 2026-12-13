@@ -25,7 +25,7 @@ int loadEmployees(struct Employee emp[])
     int count = 0;
 
     if (mysql_query(conn,
-        "SELECT id, name, dept_id, address, post, age, salary, phone, email "
+        "SELECT id, name, dept_id, address, post, age, phone, email "
         "FROM employee"))
     {
         printf("Load failed: %s\n", mysql_error(conn));
@@ -48,7 +48,6 @@ int loadEmployees(struct Employee emp[])
         snprintf(emp[count].address, sizeof(emp[count].address), "%s", row[3] ? row[3] : "");
         snprintf(emp[count].post, sizeof(emp[count].post), "%s", row[4] ? row[4] : "");
         emp[count].age = atoi(row[5]);
-        emp[count].salary = atoi(row[6]);
         snprintf(emp[count].phone, sizeof(emp[count].phone), "%s", row[7] ? row[7] : "");
         snprintf(emp[count].email, sizeof(emp[count].email), "%s", row[8] ? row[8] : "");
         count++;
@@ -78,21 +77,21 @@ int displayall(struct Employee emp[], int n)
 
     printf("%-6s %-18s %-8s %-15s %-12s %-5s %-10s %-11s %-25s\n",
            "ID", "NAME", "DEPT ID", "ADDRESS", "POST",
-           "AGE", "SALARY", "PHONE", "EMAIL");
+           "AGE",  "PHONE", "EMAIL");
 
     for (int i = 0; i < n; i++)
     {
         printf("%-6d %-18s %-8d %-15s %-12s %-5d %-10d %-11s %-25s\n",
                emp[i].id, emp[i].name, emp[i].dept_id,
                emp[i].address, emp[i].post, emp[i].age,
-               emp[i].salary, emp[i].phone, emp[i].email);
+                 emp[i].phone, emp[i].email);
     }
 
     return 0;
 }
 
 int create(struct Employee emp[], int n)
-{
+{    int saved=0;
     for (int i = 0; i < n; i++)
     {
         printf("\nEmployee %d\n", i + 1);
@@ -125,27 +124,24 @@ int create(struct Employee emp[], int n)
         scanf("%d", &emp[i].dept_id);
         clearInput();
 
-        printf("Enter employee salary: ");
-        scanf("%d", &emp[i].salary);
-        clearInput();
 
         char query[800];
         snprintf(query, sizeof(query),
             "INSERT INTO employee "
             "(id, name, dept_id, address, post, age, salary, phone, email) "
-            "VALUES (%d, '%s', %d, '%s', '%s', %d, %d, '%s', '%s')",
+            "VALUES (%d, '%s', %d, '%s', '%s', %d, '%s', '%s')",
             emp[i].id, emp[i].name, emp[i].dept_id,
             emp[i].address, emp[i].post, emp[i].age,
-            emp[i].salary, emp[i].phone, emp[i].email);
+            emp[i].phone, emp[i].email);
 
         if (mysql_query(conn, query))
         {
             printf("Could not save employee: %s\n", mysql_error(conn));
-            return i;
+            return emp[saved]=emp[i];
         }
     }
 
-    return n;
+    return saved;
 }
 
 int deleteby_id(struct Employee emp[], int n, int id)
@@ -188,7 +184,7 @@ int update_id(struct Employee emp[], int n, int id)
 
     printf("What do you want to update?\n");
     printf("1. Name  2. Age  3. Phone  4. Email\n");
-    printf("5. Post  6. Address  7. Department ID  8. Salary\n");
+    printf("5. Post  6. Address  7. Department ID  \n");
     printf("Choose a field: ");
 
     scanf("%d", &choice);
@@ -226,11 +222,7 @@ int update_id(struct Employee emp[], int n, int id)
             scanf("%d", &emp[index].dept_id);
             clearInput();
             break;
-        case 8:
-            printf("Enter new salary: ");
-            scanf("%d", &emp[index].salary);
-            clearInput();
-            break;
+        
         default:
             printf("Invalid choice.\n");
             return n;
@@ -241,7 +233,7 @@ int update_id(struct Employee emp[], int n, int id)
         "UPDATE employee SET name='%s', dept_id=%d, address='%s', "
         "post='%s', age=%d, salary=%d, phone='%s', email='%s' WHERE id=%d",
         emp[index].name, emp[index].dept_id, emp[index].address,
-        emp[index].post, emp[index].age, emp[index].salary,
+        emp[index].post, emp[index].age, 
         emp[index].phone, emp[index].email, emp[index].id);
 
     if (mysql_query(conn, query))
