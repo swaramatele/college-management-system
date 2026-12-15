@@ -7,7 +7,7 @@
 
 struct Employee
 {
-    int id, age, dept_id, salary;
+    int id, age, dept_id;
     char name[50];
     char phone[11];
     char email[50];
