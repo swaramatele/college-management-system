@@ -1,10 +1,3 @@
--- COLLEGE MANAGEMENT SYSTEM DATABASE
--- Final agreed columns:
--- Employee: email
--- Course: duration_years, faculty_id
--- CourseSubject: faculty_id
--- Programming in C belongs to Course ID 103.
--- This script does not DROP tables or delete existing records.
 
 CREATE DATABASE IF NOT EXISTS college;
 USE college;
@@ -61,7 +54,7 @@ VALUES
 (1, 'Satish Kale', 1, 'Panvel', 'Professor', 35, 'satish.kale@gmail.com', '8997678906'),
 (2, 'Kiran Patil', 1, 'Panvel', 'HOD', 42, 'kiran.patil@gmail.com', '9000000007');
 
--- Clear old numeric salary values accidentally carried into email.
+
 UPDATE Employee
 SET email = NULL
 WHERE email REGEXP '^[0-9]+([.][0-9]+)?$';
@@ -84,8 +77,7 @@ VALUES
 (1, 'Amit Sharma', 18, 'Male', 101, '9876543210', 'amit@gmail.com', 'Panvel'),
 (2, 'Neha Patil', 19, 'Female', 102, '9876543211', 'neha.patil@gmail.com', 'Kalamboli');
 
--- Programming in C is assigned to Course ID 103.
--- Move an existing matching row if it was previously under 101.
+
 
 INSERT IGNORE INTO CourseSubject
 (subject_id, course_id, semester_no, subject_name, faculty_id)
