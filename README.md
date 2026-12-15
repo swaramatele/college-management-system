@@ -8,7 +8,7 @@ A menu-driven college record system written in C and connected to a MySQL databa
 - **Prajakta Mohite:** Course management module.
 - **Khushi Deshmukh:** Student management module.
 - **Grishma Bhoir:** Employee management module.
-- **Sakshi Pisal and Shrushti Pisal:** MySQL database design and setup.
+- **Sakshi Pisal and Srushti Pisal:** MySQL database design and setup.
 
 ## What the files do
 
